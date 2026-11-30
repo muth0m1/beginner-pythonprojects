@@ -1,0 +1,52 @@
+def show_balance(balance):
+    print(f"Your balance is:Ksh{balance:.2f}")
+
+
+def deposit():
+    deposit= float(input("Enter amount you wish to deposit: Ksh "))
+
+    if deposit <0:
+        print("Invalid amount")
+        return 0
+    else:
+        return deposit
+
+print(f"Confirmed Ksh {deposit} is deposited")
+
+def withdraw(balance):
+    show_balance(balance)
+    withdraw = float(input("Enter amount you wish to withdraw:Ksh"))
+
+    if withdraw > balance:
+        print("Insufficient funds")
+        return 0
+    elif withdraw < 0:
+        print("Amount cannot be less than 0")
+        return 0
+    else:
+        return withdraw
+def main():
+    balance = 0
+
+    while True:
+        print("Welcome to Banking Program")
+        print("1. Show balance")
+        print("2. Deposit")
+        print("3. Withdraw")
+        print("4. Exit")
+
+        choice = int(input("Enter a choice(1-4)"))
+        if choice == 1:
+           show_balance(balance)
+        elif choice == 2:
+            balance += deposit()
+        elif choice == 3:
+             balance -= withdraw(balance)
+        elif choice == 4:
+            print("Thank you for using this program")
+            break
+        else :
+            print("Invalid choice")
+
+if __name__ == "__main__":
+    main()
