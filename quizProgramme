@@ -1,0 +1,52 @@
+#Python quiz game
+
+questions =("What is the 3rd planet in the solar system?: ",
+           "Which animal lays the largest egg?: ",
+           "What is the capital city of Kenya?: ",
+           "How many continents exist in the world?: ")
+
+
+options = (("A.Mercury","B.Venus","C.Earth","D.Mars"),
+           ("A.Cow","B.Chicken","C.Ostrich","D.Platypus"),
+           ("A.Kampala","B.Beijing","C.Nairobi","D.Kisumu"),
+           ("A.7","B.12","C.3","D.6"))
+
+answers = ("C", "C", "C", "A")
+guesses = []
+score = 0
+questionNo = 0
+
+for question in questions:
+    print("-----------------------")
+    print(question)#Prints a question from the tuple questions
+    for option in options[questionNo]:
+        print(option)#Print options according to index questionNo(1st question)
+
+    guess = input("Enter (A,B,C,D): ").upper()#Accepts user input,stores in the variable guess converts it to capital if small
+    guesses.append(guess) #Stores the guess as the last guess inlist of guesses
+
+    if guess == answers[questionNo]:
+       score += 1
+       print("Correct!")
+    else:
+        print("Wrong!")
+        print(f"{answers[questionNo]} is the correct answer")
+
+    questionNo += 1
+
+print("-------------------")
+print("      RESULTS      ")
+print("-------------------")
+
+print("answers: ", end =" ")
+for answer in answers:
+    print(answer, end=" ")
+print()
+
+print("guesses: ", end =" ")
+for guess in guesses:
+    print(guess, end=" ")
+print()
+
+score = int(score / len(questions)*100)
+print(f"Your score is {score}%")
