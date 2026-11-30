@@ -1,0 +1,152 @@
+contacts ={}#Dictionary to store peoples contacts
+
+def add_contacts():#function to add contact details
+    name = input("Enter the name: ").strip().title()#Removes accidental spaces and makes the name look neat and consistent
+    while not name:
+        print("Name cannot be empty")
+        name = input("Enter the name: ").strip().title()
+
+    phone = input("Enter the phone number: ").strip()
+    while not len(phone) == 10 and phone.isdigit():
+        print("Phone number must contain exactly 10 digits")
+        phone = input("Enter the phone number: ").strip()
+
+    email_addr = input("Enter the email: ").strip()
+    while not email_addr or " "in email_addr or "@" not in email_addr:
+        print("Please enter a valid email address, without spaces.")
+        email_addr = input("Enter the email: ").strip()
+
+    contacts[name] = {"name":name,"phone":phone,"email":email_addr}
+    print(f"{name}'s Contact added successfully!")
+
+def view_contact():
+        if not contacts:
+            print("No contacts available")
+            return
+        print("\n******CONTACTS******")
+        for name, info in contacts.items():#for key value pairs in the dictionary
+            print(f"Name: {info['name']} : {info['phone']} | Email: {info['email']}")
+        print()
+
+def search_contact():
+        name = input("Enter the name: ").strip().title()
+        if name in contacts:
+            info = contacts[name]
+            print(f"{info['name']} |Phone: {info['phone']} |Email: {info['email'] }")
+        else:
+            print("Contact not found")
+
+def search_by_firstletter():
+        letter = input("Enter the first letter: ").strip().upper()
+
+        if len(letter) != 1 or not letter.isalpha():
+            print("Please enter a single letter(A-Z)")
+            return
+        found = False
+        print(f"\n---Contacts starting with'{letter}'---:")
+
+        for name, info in contacts.items():
+            if name.startswith(letter):#use .startwith(letter) to check if name begins with that letter
+                print(f"{name} |Phone: {info['phone']} |Email: {info['email'] }")
+                found = True
+
+        if not found:
+            print("Contact not found")
+        print()
+
+def edit_contact():
+        name = input("Enter the name: ").strip().title()
+        if name not in contacts:
+            print("Contact not found")
+            return
+
+        print(f"Current Contact Information for:{name}")
+        print(f"Phone: {contacts[name]['phone']} | Email: {contacts[name] ['email']}")
+
+        print("What do you wish to edit?: ")
+        print("1. phone number")
+        print("2. email address")
+        print("3. cancel")
+
+        choice = int(input("Enter your choice(1-3):"))
+
+        if choice == 1:
+            new_phone = input("Enter the new phone number: ")
+            while not len(new_phone) == 10 and new_phone.isdigit():
+                print("Phone number must contain exactly 10 digits")
+                new_phone = input("Enter the new phone number: ")
+
+            if new_phone:
+                contacts[name]['phone'] = new_phone
+                print(f"{name}'s phone number updated successfully!")
+            else:
+                print("Phone number cannot be empty")
+
+        elif choice == 2:
+            new_email = input("Enter the new email address: ")
+            while not new_email or " " in new_email or "@" not in new_email:
+                print("Please enter a valid email address, without spaces.")
+                new_email = input("Enter the email: ").strip()
+
+            if new_email:
+                contacts[name]['email'] = new_email
+                print(f"{name}'s email updated successfully!")
+            else:
+                print("Email address cannot be empty")
+
+        elif choice == 3:
+            print("Edit Cancelled")
+        else:
+            print("Invalid choice, please try again")
+
+
+
+def delete_contact():
+    name = input("Enter name to delete: ").strip().title()
+    if name in contacts:
+        del contacts[name]
+        print(f"'{name}' Contact information deleted")
+    else:
+        print("Contact not found\n")
+
+def no_of_contacts():
+     no_of_contacts = len(contacts)
+     print(f"{no_of_contacts} contacts found")
+
+def main():
+    while True:
+        print(" ===Welcome to Your Phone Book!=== ")
+        print("1. Add Contacts")
+        print("2. View Contacts")
+        print("3. Search Contacts")
+        print("4. Search by first Letter")
+        print("5. Edit Contact")
+        print("6. Delete Contact")
+        print("7. No Of Contacts")
+        print("8. Exit")
+
+        choice = int(input("Enter your choice(1-8):"))
+
+        if choice == 1:
+            add_contacts()
+        elif choice == 2:
+            view_contact()
+        elif choice == 3:
+            search_contact()
+        elif choice == 4:
+            search_by_firstletter()
+        elif choice == 5:
+            edit_contact()
+        elif choice == 6:
+            delete_contact()
+        elif choice == 7:
+            no_of_contacts()
+        elif choice == 8:
+            print("Thank you for using this program")
+            break
+        else:
+            print("Invalid choice, please try again")
+
+
+if __name__ == "__main__":#This line is like saying:
+    main()                #“Start the program only if I am the main file being executed.”
